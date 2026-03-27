@@ -4,37 +4,66 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Netflix</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-     
-    </header>
+    <header></header>
     <main>
       <section>
-        <h1>Quem está assistindo?</h1>
-        <nav class="profiles">
-          <article class="profile">
+        <div class="mode-switch-wrapper">
+          <h1>Quem está assistindo?</h1>
+        </div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-label="Alternar tema"
+        >
+          <span class="toggle-handle"></span>
+        </button>
+        <ul class="profiles">
+          <li class="profile">
             <figure>
-              <img src="/assets/perfil-1.jpg" alt="Perfil de um jovem programador" />
+              <img
+                src="/assets/perfil-1.jpg"
+                alt="Perfil de um jovem programador"
+              />
               <figcaption>Jota</figcaption>
             </figure>
-          </article>
+          </li>
 
-          <article class="profile">
+          <li class="profile">
             <figure>
               <img src="/assets/perfil-2.jpg" alt="Perfil de uma professora" />
               <figcaption>Gabi</figcaption>
             </figure>
-          </article>
+          </li>
 
-          <article class="profile">
+          <li class="profile">
             <figure>
               <img src="/assets/perfil-3.jpg" alt="sonic correndo" />
               <figcaption>Rafinha</figcaption>
             </figure>
-          </article>
-        </nav>
+          </li>
+          <li class="profile">
+            <figure>
+              <img src="/assets/perfil-4.jpg" alt="sonic correndo" />
+              <figcaption>Juca</figcaption>
+            </figure>
+          </li>
+
+          <li class="profile add-profile">
+            <figure>
+              <div class="add-icon">+</div>
+              <figcaption>Adicionar perfil</figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="manage-profile-container">
+          <button class="manage-profile-btn">Gerenciar perfis</button>
+        </div>
       </section>
     </main>
+    <script src="script.js"></script>
+  </body>
 </html>

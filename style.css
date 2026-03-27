@@ -1,90 +1,298 @@
 /* Estilos inspirados na Netflix */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin: 0; /* remove espaçamento externo padrão */
+  padding: 0; /* remove espaçamento interno padrão */
+  box-sizing: border-box; /* inclui padding/borda no cálculo de width/height */
 }
 
 body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  background-color: #000;
-  color: #fff;
-  height: 100vh;
+  font-family:
+    "Helvetica Neue", Helvetica, Arial, sans-serif; /* define fonte principal */
+  background-color: #000; /* fundo preto */
+  color: #fff; /* texto branco */
+  height: 100vh; /* altura igual à janela de visualização */
+  display: flex; /* usa flexbox no body */
+  flex-direction: column; /* empilha elementos verticalmente */
+  justify-content: center; /* centraliza verticalmente */
+  align-items: center; /* centraliza horizontalmente */
+}
+
+body.light-mode {
+  background-color: #f4f4f4; /* fundo claro */
+  color: #111; /* texto escuro */
+}
+
+body.light-mode .manage-profile-btn {
+  background-color: #0073e6; /* botão claro diferente */
+}
+
+body.dark-mode {
+  background-color: #000; /* fundo escuro */
+  color: #fff; /* texto claro */
+}
+
+.mode-switch-wrapper {
+  display: flex; /* exibe título + espaço */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  gap: 1rem; /* espaço entre elementos */
+  margin-bottom: 1.5rem; /* espaçamento inferior */
+}
+
+.theme-toggle-btn {
+  position: fixed; /* fixa no canto */
+  top: 1rem; /* 1rem do topo */
+  right: 1rem; /* 1rem da direita */
+  width: 56px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.35); /* borda leve */
+  background: rgba(255, 255, 255, 0.15); /* fundo do switch */
+  color: inherit; /* herda cor do modo */
+  border-radius: 999px; /* pílula */
+  cursor: pointer; /* cursor de clique */
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: flex-start; /* posição inicial esq */
+  padding: 2px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+  z-index: 999;
+}
+
+.theme-toggle-btn::before {
+  content: "🌙";
+  position: absolute;
+  left: 8px;
+  font-size: 0.75rem;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.theme-toggle-btn::after {
+  content: "☀️";
+  position: absolute;
+  right: 8px;
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.theme-toggle-btn .toggle-handle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+  transform: translateX(0);
+}
+
+body.light-mode .theme-toggle-btn {
+  background: #f7a600; /* amarelado */
+  border-color: #f7a600;
+  justify-content: flex-end;
+}
+
+body.light-mode .theme-toggle-btn::before {
+  opacity: 0;
+}
+
+body.light-mode .theme-toggle-btn::after {
+  opacity: 1;
+}
+
+body.dark-mode .theme-toggle-btn {
+  background: #333; /* escuro */
+  border-color: #666;
+  justify-content: flex-start;
+}
+
+body.dark-mode .theme-toggle-btn::before {
+  opacity: 1;
+}
+
+body.dark-mode .theme-toggle-btn::after {
+  opacity: 0;
+}
+
+.theme-toggle-btn:hover {
+  filter: brightness(1.05); /* leve brilho no hover */
 }
 
 header {
-  text-align: center;
-  margin-bottom: 2rem;
+  text-align: center; /* centraliza texto no header */
+  margin-bottom: 2rem; /* espaço inferior de 2rem */
 }
 
 h1 {
-  font-size: 3rem;
-  font-weight: 400;
-  margin-bottom: 1rem;
+  font-size: 3rem; /* tamanho da fonte grande */
+  font-weight: 400; /* peso da fonte normal */
+  margin-bottom: 1rem; /* espaço inferior de 1rem */
 }
 
 main {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-grow: 1;
+  display: flex; /* usa flexbox no main */
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  flex-grow: 1; /* ocupa espaço restante */
 }
 
 section {
-  text-align: center;
+  text-align: center; /* centraliza texto na seção */
 }
 
-nav.profiles {
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-  flex-wrap: wrap;
+ul.profiles {
+  display: flex; /* usa flexbox na lista */
+  gap: 2rem; /* espaço entre itens */
+  justify-content: center; /* centraliza itens */
+  flex-wrap: wrap; /* quebra linha se necessário */
+  list-style: none; /* remove marcadores da lista */
+  padding: 0; /* remove padding padrão */
+  margin: 0; /* remove margem padrão */
 }
 
-article.profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  transition: transform 0.3s ease;
+li.profile {
+  display: flex; /* usa flexbox no item da lista */
+  flex-direction: column; /* empilha verticalmente */
+  align-items: center; /* centraliza itens */
+  cursor: pointer; /* cursor de clique */
+  transition: transform 0.3s ease; /* transição suave no hover */
 }
 
-article.profile:hover {
-  transform: scale(1.1);
+li.profile:hover {
+  transform: scale(1.1); /* aumenta tamanho no hover */
+}
+
+li.profile:hover img,
+li.profile:hover .add-icon,
+li.profile:hover .manage-icon {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.6); /* brilho branco no hover */
 }
 
 figure {
-  margin: 0;
+  margin: 0; /* remove margem */
+  display: flex; /* usa flexbox na figure */
+  flex-direction: column; /* empilha verticalmente */
+  align-items: center; /* centraliza itens */
+  justify-content: center; /* centraliza verticalmente */
 }
 
-img {
-  width: 150px;
-  height: 150px;
-  border-radius: 4px;
-  object-fit: cover;
+img,
+.add-icon,
+.manage-icon {
+  width: 150px; /* largura fixa */
+  height: 150px; /* altura fixa */
+  border-radius: 8px; /* cantos arredondados */
+  object-fit: cover; /* cobre área sem distorcer */
+  background-color: #222; /* fundo cinza escuro */
+  display: flex; /* usa flexbox */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  font-size: 4rem; /* tamanho da fonte grande */
+  color: #fff; /* cor branca */
+  border: 2px solid rgba(255, 255, 255, 0.12); /* borda sutil */
+}
+
+.add-icon,
+.manage-icon {
+  border-radius: 8px; /* cantos arredondados */
 }
 
 figcaption {
-  margin-top: 0.5rem;
-  font-size: 1.2rem;
-  font-weight: 300;
+  margin-top: 0.75rem; /* espaço superior */
+  font-size: 1.2rem; /* tamanho da fonte */
+  font-weight: 300; /* peso leve */
+}
+
+.manage-profile-container {
+  margin-top: 1.5rem; /* espaço superior */
+  text-align: center; /* centraliza texto */
+}
+
+.manage-profile-btn {
+  background: #e50914; /* fundo vermelho Netflix */
+  color: white; /* texto branco */
+  border: 0; /* sem borda */
+  padding: 0.75rem 1.5rem; /* espaçamento interno */
+  border-radius: 4px; /* cantos arredondados */
+  font-size: 1rem; /* tamanho da fonte */
+  cursor: pointer; /* cursor de clique */
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease; /* transições suaves */
+}
+
+.manage-profile-btn:hover {
+  transform: translateY(-2px); /* move para cima no hover */
+  filter: brightness(1.05); /* aumenta brilho */
 }
 
 /* Responsivo */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 2.5rem; /* reduz tamanho em telas médias */
+  }
+  ul.profiles {
+    gap: 1.5rem; /* reduz espaço entre itens */
+  }
+  img,
+  .add-icon,
+  .manage-icon {
+    width: 130px; /* reduz largura */
+    height: 130px; /* reduz altura */
+    font-size: 3.5rem; /* reduz fonte dos ícones */
+  }
+  figcaption {
+    font-size: 1.1rem; /* reduz fonte das legendas */
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
-    font-size: 2rem;
+    font-size: 2rem; /* reduz tamanho em tablets */
   }
-  nav.profiles {
-    gap: 1rem;
+  ul.profiles {
+    gap: 1rem; /* reduz espaço entre itens */
   }
-  img {
-    width: 120px;
-    height: 120px;
+  img,
+  .add-icon,
+  .manage-icon {
+    width: 120px; /* reduz largura */
+    height: 120px; /* reduz altura */
+    font-size: 3rem; /* reduz fonte dos ícones */
+  }
+  figcaption {
+    font-size: 1rem; /* reduz fonte das legendas */
+  }
+  .manage-profile-btn {
+    padding: 0.6rem 1.2rem; /* reduz padding do botão */
+    font-size: 0.95rem; /* reduz fonte do botão */
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem; /* reduz tamanho em mobiles */
+  }
+  ul.profiles {
+    display: grid; /* usa grid para 2 colunas */
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas iguais */
+    gap: 0.5rem; /* reduz espaço entre itens */
+  }
+  img,
+  .add-icon,
+  .manage-icon {
+    width: 100px; /* reduz largura */
+    height: 100px; /* reduz altura */
+    font-size: 2.5rem; /* reduz fonte dos ícones */
+  }
+  figcaption {
+    font-size: 0.9rem; /* reduz fonte das legendas */
+  }
+  .manage-profile-btn {
+    padding: 0.5rem 1rem; /* reduz padding do botão */
+    font-size: 0.85rem; /* reduz fonte do botão */
   }
 }
